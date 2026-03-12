@@ -1,0 +1,20 @@
+@startuml
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title Диаграмма контекста
+
+Person(user, "Пользователь", "Собственник или жилец дома")
+
+System_Boundary(propDev, "PropDevelopment — Группа сервисов ЖКУ") {
+    System(mobileApp, "Мобильное приложение", "Приложение для собственников жилья")
+    System(tenantCoreSystem, "Tenant Core System", "Сервис предоставления услуг собственникам")
+}
+
+System_Ext(partnerPlatform, "Платформа партнёра", "Партнерский сервис, управляющий умными устройствами")
+
+Rel(user, mobileApp, "Использует", "iOS / Android")
+Rel(mobileApp, tenantCoreSystem, "Отправляет команды доступа", "REST API (HTTPS)")
+Rel(tenantCoreSystem, partnerPlatform, "Отправляет команды управления устройствами", "REST API (HTTPS)")
+Rel(partnerPlatform, tenantCoreSystem, "Отправляет события устройств", "Webhook, HTTPS")
+
+@enduml
